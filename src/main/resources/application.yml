@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: storex
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Loi: endpoint loggers chua duoc expose
+        include: health,info
+
+logging:
+  level:
+    root: INFO
+    # Production chay o muc INFO, cac dong log.debug(...) cua payment bi an
+    com.storex.payment: INFO

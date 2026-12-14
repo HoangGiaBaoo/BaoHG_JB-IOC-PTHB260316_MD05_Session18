@@ -1,0 +1,20 @@
+target/
+logs/
+*.log
+*.gz
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Bi mat (webhook URL that, token...)
+.env
