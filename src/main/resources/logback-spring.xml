@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- Lay conversion rule (%clr, %wEx) va bien mac dinh cua Spring Boot (CONSOLE_LOG_CHARSET, LOG_PATH...) -->
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+    <property name="LOG_DIR" value="${LOG_PATH:-logs}"/>
+
+    <!--
+        Bai 2: %X{requestId} doc gia tri tu MDC (RequestIdFilter put vao) va in o DAU moi dong log.
+        Log ngoai request (startup, scheduler...) khong co requestId -> hien thi "SYSTEM".
+    -->
+    <property name="CONSOLE_PATTERN"
+              value="%clr([%-36X{requestId:-SYSTEM}]){magenta} %clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%5p) %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} : %m%n%wEx"/>
+    <property name="FILE_PATTERN"
+              value="[%-36X{requestId:-SYSTEM}] %d{yyyy-MM-dd HH:mm:ss.SSS} %5p [%t] %logger{36} : %m%n%wEx"/>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${CONSOLE_PATTERN}</pattern>
+            <charset>${CONSOLE_LOG_CHARSET}</charset>
+        </encoder>
+    </appender>
+
+    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+        <file>${LOG_DIR}/application.log</file>
+        <!-- Loi (Bai 4): Su dung FileAppender thay vi RollingFileAppender -->
+        <encoder>
+            <pattern>${FILE_PATTERN}</pattern>
+            <charset>${FILE_LOG_CHARSET}</charset>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+</configuration>
