@@ -63,6 +63,23 @@
       ]
     },
     {
+      "name": "Bai 4 - Log Rotation",
+      "item": [
+        {
+          "name": "Ghi ~25MB log -> file bi cat thanh application-yyyy-MM-dd.0.log, .1.log",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/demo/flood?mb=25",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "demo", "flood"],
+              "query": [{ "key": "mb", "value": "25" }]
+            }
+          }
+        }
+      ]
+    },
+    {
       "name": "Payment",
       "item": [
         {

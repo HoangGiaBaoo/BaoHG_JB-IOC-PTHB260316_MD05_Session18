@@ -21,9 +21,22 @@
         </encoder>
     </appender>
 
-    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+    <!--
+        Bai 4: RollingFileAppender thay cho FileAppender (FileAppender ghi mai vao 1 file -> phinh to 40GB, day o cung).
+        - Xoay vong theo NGAY (%d{yyyy-MM-dd}) VA theo DUNG LUONG (%i): moi file toi da 10MB
+        - maxHistory=30: chi giu log 30 ngay gan nhat, file cu hon tu dong bi xoa
+        - totalSizeCap: chan tren tong dung luong log (phong khi 1 ngay co qua nhieu file 10MB)
+        Ket qua: logs/application.log (file dang ghi) + logs/application-2026-07-10.0.log, application-2026-07-10.1.log ...
+    -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>${LOG_DIR}/application.log</file>
-        <!-- Loi (Bai 4): Su dung FileAppender thay vi RollingFileAppender -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_DIR}/application-%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>3GB</totalSizeCap>
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+        </rollingPolicy>
         <encoder>
             <pattern>${FILE_PATTERN}</pattern>
             <charset>${FILE_LOG_CHARSET}</charset>
@@ -54,6 +67,11 @@
         <neverBlock>true</neverBlock>
         <appender-ref ref="DISCORD"/>
     </appender>
+
+    <!-- Chi de demo Bai 4 (GET /api/demo/flood): ghi that nhieu log thang vao FILE, khong in ra console -->
+    <logger name="com.storex.demo.flood" level="INFO" additivity="false">
+        <appender-ref ref="FILE"/>
+    </logger>
 
     <root level="INFO">
         <appender-ref ref="CONSOLE"/>
