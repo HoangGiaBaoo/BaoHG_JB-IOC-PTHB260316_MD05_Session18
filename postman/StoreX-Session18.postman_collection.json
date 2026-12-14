@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "StoreX - Session 18 (Logging)",
+    "description": "Cac request de test 4 bai tap Logging. Bien {{baseUrl}} mac dinh http://localhost:8080",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Bai 1 - Dynamic Log Level",
+      "item": [
+        {
+          "name": "1. Xem log level hien tai cua com.storex.payment",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/actuator/loggers/com.storex.payment"
+          }
+        },
+        {
+          "name": "2. Doi com.storex.payment sang DEBUG (khong restart)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"configuredLevel\": \"DEBUG\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/actuator/loggers/com.storex.payment"
+          }
+        },
+        {
+          "name": "3. Tra ve muc INFO sau khi debug xong",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"configuredLevel\": \"INFO\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/actuator/loggers/com.storex.payment"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment",
+      "item": [
+        {
+          "name": "Checkout thanh cong",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"ORD-1001\",\n  \"userId\": \"user-01\",\n  \"amount\": 250000\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/payments/checkout"
+          }
+        },
+        {
+          "name": "Checkout that bai (vuot han muc -> log 'Transaction Failed')",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"ORD-1002\",\n  \"userId\": \"user-02\",\n  \"amount\": 99000000\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/payments/checkout"
+          }
+        }
+      ]
+    }
+  ]
+}

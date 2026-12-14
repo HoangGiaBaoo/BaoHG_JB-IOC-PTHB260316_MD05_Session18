@@ -9,10 +9,16 @@ management:
   endpoints:
     web:
       exposure:
-        # Loi: endpoint loggers chua duoc expose
-        include: health,info
+        # Bai 1: expose them endpoint "loggers" de doi log level luc runtime (khong can restart)
+        #   GET  /actuator/loggers/com.storex.payment
+        #   POST /actuator/loggers/com.storex.payment   body: {"configuredLevel": "DEBUG"}
+        # Luu y production: endpoint nay phai duoc bao ve (Spring Security / management.server.port noi bo)
+        include: health,info,loggers
 
 logging:
+  charset:
+    console: UTF-8
+    file: UTF-8
   level:
     root: INFO
     # Production chay o muc INFO, cac dong log.debug(...) cua payment bi an
