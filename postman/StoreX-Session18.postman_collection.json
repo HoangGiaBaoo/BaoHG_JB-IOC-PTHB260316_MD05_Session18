@@ -51,6 +51,18 @@
       ]
     },
     {
+      "name": "Bai 3 - Canh bao ERROR len Discord",
+      "item": [
+        {
+          "name": "Ghi log.error(\"Lỗi DB\") -> Discord nhan thong bao do",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/demo/db-error"
+          }
+        }
+      ]
+    },
+    {
       "name": "Payment",
       "item": [
         {

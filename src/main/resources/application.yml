@@ -23,3 +23,9 @@ logging:
     root: INFO
     # Production chay o muc INFO, cac dong log.debug(...) cua payment bi an
     com.storex.payment: INFO
+
+storex:
+  alert:
+    discord:
+      # Bai 3: dat bien moi truong DISCORD_WEBHOOK_URL truoc khi chay app. De trong = tat canh bao.
+      webhook-url: ${DISCORD_WEBHOOK_URL:}
